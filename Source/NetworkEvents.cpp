@@ -304,7 +304,7 @@ String NetworkEvents::handleSpecialMessages(const String& s)
             String key = keys[i];
             int value = dict[key].getIntValue();
 
-            if (key.compareIgnoreCase("Line") == 0)
+            if (key.compareIgnoreCase("Channel") == 0)
             {
                 // Make sure in range
                 if (value <= 256 && value >= 1)
@@ -316,7 +316,7 @@ String NetworkEvents::handleSpecialMessages(const String& s)
                     return "InvalidChannel";
                 }
             }
-            else if (key.compareIgnoreCase("State") == 0)
+            else if (key.compareIgnoreCase("on") == 0)
             {
                 onOff = value;
             }
@@ -331,7 +331,7 @@ String NetworkEvents::handleSpecialMessages(const String& s)
         
         
         
-        return "TTLHandled: Line=" + String(line + 1) + " State=" + String(int(onOff));
+        return "TTLHandled: Channel=" + String(line + 1) + " on=" + String(int(onOff));
     }
 
     return String ("NotHandled");
